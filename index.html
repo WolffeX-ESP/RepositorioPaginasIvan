@@ -1,0 +1,1135 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hollow Knight – Página de Fans</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Josefin+Sans:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --gold: #c9a96e;
+            --gold-light: #e8d5a8;
+            --gold-dim: #c9a96e44;
+            --bg: #080810;
+            --bg2: #0f0f1a;
+            --bg3: #161625;
+            --surface: #1a1a2e;
+            --text: #d8d4cc;
+            --text-muted: #7a7570;
+            --accent: #6b5ea8;
+            --accent2: #3d5a80;
+            --border: #2a2a3e;
+            --silksong: #b8765a;
+            --silksong-light: #e0a882;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        html { scroll-behavior: smooth; }
+
+        body {
+            font-family: 'Josefin Sans', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* ── CURSOR PERSONALIZADO ── */
+        body { cursor: none; }
+        #cursor {
+            position: fixed;
+            width: 12px; height: 12px;
+            background: var(--gold);
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 9999;
+            transform: translate(-50%, -50%);
+            transition: transform 0.08s, width 0.2s, height 0.2s, opacity 0.2s;
+            mix-blend-mode: screen;
+        }
+        #cursor.big { width: 32px; height: 32px; opacity: 0.4; }
+
+        /* ── FONDO PARTÍCULAS ── */
+        #particles-bg {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        /* ── NAVEGACIÓN ── */
+        header {
+            position: fixed;
+            top: 0; left: 0; right: 0;
+            z-index: 100;
+            padding: 1.2rem 3rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: linear-gradient(180deg, rgba(8,8,16,0.98) 0%, transparent 100%);
+            border-bottom: 1px solid var(--border);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+        .logo {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.6rem;
+            font-weight: 700;
+            color: var(--gold);
+            letter-spacing: 3px;
+            text-transform: uppercase;
+        }
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 2.5rem;
+        }
+        nav a {
+            text-decoration: none;
+            color: var(--text-muted);
+            font-size: 0.78rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            font-weight: 600;
+            transition: color 0.3s;
+            position: relative;
+        }
+        nav a::after {
+            content: '';
+            position: absolute;
+            bottom: -4px; left: 0; right: 0;
+            height: 1px;
+            background: var(--gold);
+            transform: scaleX(0);
+            transition: transform 0.3s;
+        }
+        nav a:hover, nav a.activo { color: var(--gold); }
+        nav a:hover::after, nav a.activo::after { transform: scaleX(1); }
+        .nav-silksong { color: var(--silksong) !important; }
+        .nav-silksong::after { background: var(--silksong) !important; }
+        .nav-silksong:hover { color: var(--silksong-light) !important; }
+
+        /* ── HERO ── */
+        #inicio {
+            position: relative;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            overflow: hidden;
+        }
+        .hero-bg {
+            position: absolute;
+            inset: 0;
+            background:
+                radial-gradient(ellipse 60% 50% at 50% 60%, rgba(107,94,168,0.18) 0%, transparent 70%),
+                radial-gradient(ellipse 40% 30% at 30% 30%, rgba(201,169,110,0.06) 0%, transparent 60%),
+                radial-gradient(ellipse 40% 30% at 70% 80%, rgba(61,90,128,0.12) 0%, transparent 60%);
+        }
+        .hero-glow {
+            position: absolute;
+            width: 500px; height: 500px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(107,94,168,0.15) 0%, transparent 70%);
+            top: 50%; left: 50%;
+            transform: translate(-50%, -50%);
+            animation: pulse-glow 4s ease-in-out infinite;
+        }
+        @keyframes pulse-glow {
+            0%, 100% { opacity: 0.5; transform: translate(-50%, -50%) scale(1); }
+            50% { opacity: 1; transform: translate(-50%, -50%) scale(1.15); }
+        }
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            animation: hero-in 1.4s cubic-bezier(0.23, 1, 0.32, 1) both;
+        }
+        @keyframes hero-in {
+            from { opacity: 0; transform: translateY(40px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .hero-eyebrow {
+            font-size: 0.72rem;
+            letter-spacing: 5px;
+            text-transform: uppercase;
+            color: var(--gold);
+            margin-bottom: 1.5rem;
+            font-weight: 600;
+            opacity: 0.8;
+        }
+        .hero-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(4rem, 10vw, 8rem);
+            font-weight: 700;
+            line-height: 0.9;
+            color: #f0e8d5;
+            text-shadow: 0 0 60px rgba(201,169,110,0.2);
+            margin-bottom: 0.4rem;
+            letter-spacing: -2px;
+        }
+        .hero-title span { color: var(--gold); }
+        .hero-subtitle {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(1rem, 3vw, 1.8rem);
+            font-style: italic;
+            color: var(--text-muted);
+            margin-bottom: 3rem;
+            letter-spacing: 1px;
+        }
+        .hero-cta {
+            display: inline-flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+        .btn {
+            text-decoration: none;
+            padding: 0.85rem 2.5rem;
+            font-size: 0.75rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            font-weight: 600;
+            border-radius: 2px;
+            transition: all 0.3s;
+            display: inline-block;
+        }
+        .btn-primary {
+            background: var(--gold);
+            color: #080810;
+            border: 1px solid var(--gold);
+        }
+        .btn-primary:hover {
+            background: var(--gold-light);
+            box-shadow: 0 0 30px rgba(201,169,110,0.4);
+            transform: translateY(-2px);
+        }
+        .btn-outline {
+            border: 1px solid var(--border);
+            color: var(--text-muted);
+        }
+        .btn-outline:hover {
+            border-color: var(--gold);
+            color: var(--gold);
+            transform: translateY(-2px);
+        }
+        .hero-scroll {
+            position: absolute;
+            bottom: 2.5rem;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 2;
+        }
+        .scroll-line {
+            width: 1px;
+            height: 60px;
+            background: linear-gradient(to bottom, transparent, var(--gold), transparent);
+            margin: 0 auto;
+            animation: scroll-anim 2s ease-in-out infinite;
+        }
+        @keyframes scroll-anim {
+            0%, 100% { opacity: 0.3; transform: scaleY(1); }
+            50% { opacity: 1; transform: scaleY(1.2); }
+        }
+        .scroll-text {
+            font-size: 0.6rem;
+            letter-spacing: 3px;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            margin-top: 0.5rem;
+            text-align: center;
+        }
+
+        /* ── SECCIONES BASE ── */
+        .section {
+            position: relative;
+            z-index: 1;
+            padding: 7rem 2rem;
+        }
+        .section-inner {
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+        .section-label {
+            font-size: 0.68rem;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            color: var(--gold);
+            font-weight: 600;
+            margin-bottom: 1rem;
+            display: block;
+        }
+        .section-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(2.5rem, 5vw, 3.8rem);
+            font-weight: 700;
+            color: #f0e8d5;
+            line-height: 1.1;
+            margin-bottom: 3rem;
+        }
+        .divider {
+            width: 60px;
+            height: 1px;
+            background: var(--gold);
+            margin: 1.5rem 0 3rem;
+        }
+
+        /* ── HISTORIA ── */
+        #historia { background: var(--bg2); }
+        .historia-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: start;
+        }
+        .historia-text p {
+            color: var(--text);
+            font-size: 1rem;
+            line-height: 1.9;
+            margin-bottom: 1.2rem;
+        }
+        .historia-aside {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-left: 3px solid var(--gold);
+            padding: 2.5rem;
+            border-radius: 2px;
+        }
+        .historia-aside h3 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.5rem;
+            color: var(--gold);
+            margin-bottom: 1.2rem;
+        }
+        .fact-list { list-style: none; }
+        .fact-list li {
+            padding: 0.6rem 0;
+            border-bottom: 1px solid var(--border);
+            font-size: 0.88rem;
+            color: var(--text-muted);
+            display: flex;
+            justify-content: space-between;
+        }
+        .fact-list li:last-child { border-bottom: none; }
+        .fact-list strong { color: var(--text); }
+
+        /* ── PERSONAJES ── */
+        #personajes { background: var(--bg); }
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 1.5rem;
+        }
+        .char-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 2px;
+            overflow: hidden;
+            transition: transform 0.4s cubic-bezier(0.23, 1, 0.32, 1), box-shadow 0.4s;
+            position: relative;
+        }
+        .char-card::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, var(--gold-dim), transparent);
+            opacity: 0;
+            transition: opacity 0.4s;
+            pointer-events: none;
+        }
+        .char-card:hover { transform: translateY(-8px); box-shadow: 0 20px 40px rgba(0,0,0,0.5); }
+        .char-card:hover::before { opacity: 1; }
+        .char-img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            display: block;
+            background: var(--bg3);
+        }
+        .char-placeholder {
+            width: 100%;
+            height: 200px;
+            background: var(--bg3);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+        }
+        .char-body { padding: 1.5rem; }
+        .char-role {
+            font-size: 0.65rem;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: var(--gold);
+            font-weight: 600;
+            margin-bottom: 0.4rem;
+        }
+        .char-name {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #f0e8d5;
+            margin-bottom: 0.8rem;
+        }
+        .char-desc { font-size: 0.88rem; color: var(--text-muted); line-height: 1.7; }
+        .char-tag {
+            display: inline-block;
+            margin-top: 1rem;
+            padding: 0.25rem 0.8rem;
+            font-size: 0.65rem;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            border: 1px solid var(--border);
+            color: var(--text-muted);
+            border-radius: 1px;
+        }
+        .char-tag.aliado { border-color: #3d6b4f; color: #6dab85; }
+        .char-tag.rival { border-color: #6b3d3d; color: #ab6d6d; }
+        .char-tag.misterio { border-color: var(--accent); color: #9d8fcc; }
+
+        /* ── ZONAS ── */
+        #zonas { background: var(--bg2); }
+        .zonas-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+        }
+        .zona-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 2px;
+            padding: 2rem;
+            transition: border-color 0.3s, transform 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+        .zona-card::after {
+            content: '';
+            position: absolute;
+            bottom: 0; left: 0; right: 0;
+            height: 2px;
+            background: var(--gold);
+            transform: scaleX(0);
+            transition: transform 0.3s;
+        }
+        .zona-card:hover { border-color: var(--gold-dim); transform: translateY(-4px); }
+        .zona-card:hover::after { transform: scaleX(1); }
+        .zona-icon { font-size: 2.5rem; margin-bottom: 1rem; display: block; }
+        .zona-name {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.4rem;
+            color: var(--gold);
+            margin-bottom: 0.5rem;
+        }
+        .zona-desc { font-size: 0.88rem; color: var(--text-muted); line-height: 1.7; }
+        .zona-dificultad {
+            margin-top: 1rem;
+            display: flex;
+            gap: 4px;
+        }
+        .dif-dot {
+            width: 8px; height: 8px;
+            border-radius: 50%;
+            background: var(--border);
+        }
+        .dif-dot.on { background: var(--gold); }
+
+        /* ── SILKSONG ── */
+        #silksong {
+            background: linear-gradient(180deg, var(--bg) 0%, #100810 50%, var(--bg) 100%);
+            position: relative;
+            overflow: hidden;
+        }
+        .silksong-aura {
+            position: absolute;
+            width: 600px; height: 600px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(184,118,90,0.12) 0%, transparent 70%);
+            top: 50%; left: 50%;
+            transform: translate(-50%, -50%);
+            animation: pulse-glow 5s ease-in-out infinite;
+        }
+        .silksong-header .section-label { color: var(--silksong); }
+        .silksong-header .section-title { color: #f5ede8; }
+        .silksong-header .divider { background: var(--silksong); }
+        .silksong-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: start;
+        }
+        .silksong-text p {
+            color: var(--text);
+            font-size: 1rem;
+            line-height: 1.9;
+            margin-bottom: 1.2rem;
+        }
+        .silksong-text strong { color: var(--silksong-light); }
+        .silksong-aside {
+            display: flex;
+            flex-direction: column;
+            gap: 1.2rem;
+        }
+        .ss-feature {
+            background: linear-gradient(135deg, rgba(184,118,90,0.08), rgba(16,8,16,0.5));
+            border: 1px solid rgba(184,118,90,0.2);
+            border-left: 3px solid var(--silksong);
+            padding: 1.5rem;
+            border-radius: 2px;
+            transition: border-color 0.3s;
+        }
+        .ss-feature:hover { border-color: rgba(184,118,90,0.5); }
+        .ss-feature h4 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.1rem;
+            color: var(--silksong-light);
+            margin-bottom: 0.4rem;
+        }
+        .ss-feature p { font-size: 0.85rem; color: var(--text-muted); line-height: 1.6; }
+        .hornet-badge {
+            display: inline-block;
+            background: rgba(184,118,90,0.15);
+            border: 1px solid rgba(184,118,90,0.3);
+            color: var(--silksong-light);
+            padding: 0.3rem 1rem;
+            font-size: 0.7rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            border-radius: 1px;
+            margin-bottom: 1.5rem;
+        }
+
+        /* ── GALERÍA ── */
+        #galeria { background: var(--bg); }
+        .galeria-masonry {
+            columns: 3;
+            column-gap: 1rem;
+        }
+        .galeria-item {
+            break-inside: avoid;
+            margin-bottom: 1rem;
+            position: relative;
+            overflow: hidden;
+            border-radius: 2px;
+            border: 1px solid var(--border);
+            transition: border-color 0.3s;
+        }
+        .galeria-item:hover { border-color: var(--gold-dim); }
+        .galeria-placeholder {
+            width: 100%;
+            background: var(--surface);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            padding: 2.5rem 1rem;
+            transition: background 0.3s;
+        }
+        .galeria-item:hover .galeria-placeholder { background: var(--bg3); }
+        .galeria-placeholder .zona-icon { margin: 0; }
+        .galeria-placeholder span {
+            font-size: 0.72rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--text-muted);
+        }
+
+        /* ── CONTACTO ── */
+        #contacto { background: var(--bg2); }
+        .contacto-wrap {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 5rem;
+            align-items: start;
+        }
+        .contacto-info p { color: var(--text-muted); font-size: 0.95rem; line-height: 1.8; margin-bottom: 2rem; }
+        .social-links { display: flex; flex-direction: column; gap: 0.8rem; }
+        .social-link {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            text-decoration: none;
+            color: var(--text-muted);
+            font-size: 0.85rem;
+            letter-spacing: 1px;
+            padding: 0.8rem 1rem;
+            border: 1px solid var(--border);
+            transition: all 0.3s;
+        }
+        .social-link:hover { border-color: var(--gold-dim); color: var(--gold); }
+        .social-link svg { width: 18px; height: 18px; opacity: 0.7; }
+        form { display: flex; flex-direction: column; gap: 1rem; }
+        .form-group { position: relative; }
+        .form-group label {
+            position: absolute;
+            top: -0.5rem; left: 0.8rem;
+            font-size: 0.62rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--gold);
+            background: var(--bg2);
+            padding: 0 0.3rem;
+            font-weight: 600;
+        }
+        input, textarea {
+            width: 100%;
+            padding: 1rem;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            color: var(--text);
+            border-radius: 2px;
+            font-family: 'Josefin Sans', sans-serif;
+            font-size: 0.9rem;
+            outline: none;
+            transition: border-color 0.3s;
+        }
+        input:focus, textarea:focus { border-color: var(--gold); }
+        textarea { resize: vertical; min-height: 120px; }
+        button[type="submit"] {
+            padding: 1rem 2.5rem;
+            background: var(--gold);
+            color: #080810;
+            font-weight: 700;
+            border: none;
+            border-radius: 2px;
+            cursor: none;
+            font-family: 'Josefin Sans', sans-serif;
+            font-size: 0.75rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            transition: all 0.3s;
+            align-self: flex-start;
+        }
+        button[type="submit"]:hover {
+            background: var(--gold-light);
+            box-shadow: 0 0 30px rgba(201,169,110,0.4);
+            transform: translateY(-2px);
+        }
+
+        /* ── FOOTER ── */
+        footer {
+            position: relative;
+            z-index: 1;
+            border-top: 1px solid var(--border);
+            padding: 3rem 2rem;
+            text-align: center;
+        }
+        .footer-logo {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 2rem;
+            color: var(--gold);
+            letter-spacing: 4px;
+            opacity: 0.5;
+            margin-bottom: 1rem;
+        }
+        .footer-text { font-size: 0.78rem; color: var(--text-muted); letter-spacing: 1px; }
+        .footer-text a { color: var(--gold); text-decoration: none; }
+
+        /* ── SEPARADOR DECORATIVO ── */
+        .deco-divider {
+            text-align: center;
+            padding: 2rem 0;
+            position: relative;
+        }
+        .deco-divider::before, .deco-divider::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            width: 35%;
+            height: 1px;
+            background: linear-gradient(to right, transparent, var(--border));
+        }
+        .deco-divider::after { right: 0; background: linear-gradient(to left, transparent, var(--border)); }
+        .deco-divider::before { left: 0; }
+        .deco-divider span { font-size: 1.5rem; opacity: 0.4; }
+
+        /* ── ANIMACIÓN ENTRADA ── */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.7s cubic-bezier(0.23, 1, 0.32, 1), transform 0.7s cubic-bezier(0.23, 1, 0.32, 1);
+        }
+        .fade-in.visible { opacity: 1; transform: translateY(0); }
+
+        /* ── RESPONSIVE ── */
+        @media (max-width: 900px) {
+            header { padding: 1rem 1.5rem; }
+            nav ul { display: none; }
+            .historia-grid, .silksong-grid, .contacto-wrap { grid-template-columns: 1fr; gap: 2rem; }
+            .galeria-masonry { columns: 2; }
+        }
+        @media (max-width: 600px) {
+            .galeria-masonry { columns: 1; }
+            .hero-title { font-size: 3.5rem; letter-spacing: -1px; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- Cursor personalizado -->
+<div id="cursor"></div>
+
+<!-- Fondo de partículas -->
+<canvas id="particles-bg"></canvas>
+
+<!-- ── HEADER ── -->
+<header>
+    <div class="logo">HK</div>
+    <nav>
+        <ul>
+            <li><a href="#inicio">Inicio</a></li>
+            <li><a href="#historia">Historia</a></li>
+            <li><a href="#personajes">Personajes</a></li>
+            <li><a href="#zonas">Hallownest</a></li>
+            <li><a href="#silksong" class="nav-silksong">Silksong</a></li>
+            <li><a href="#galeria">Galería</a></li>
+            <li><a href="#contacto">Contacto</a></li>
+        </ul>
+    </nav>
+</header>
+
+<!-- ── HERO ── -->
+<section id="inicio">
+    <div class="hero-bg"></div>
+    <div class="hero-glow"></div>
+    <div class="hero-content">
+        <p class="hero-eyebrow">Team Cherry · 2017</p>
+        <h1 class="hero-title">Hollow<br><span>Knight</span></h1>
+        <p class="hero-subtitle">Un reino olvidado. Un caballero sin voz.</p>
+        <div class="hero-cta">
+            <a href="#historia" class="btn btn-primary">Explorar Hallownest</a>
+            <a href="#silksong" class="btn btn-outline">Silksong →</a>
+        </div>
+    </div>
+    <div class="hero-scroll">
+        <div class="scroll-line"></div>
+        <p class="scroll-text">Scroll</p>
+    </div>
+</section>
+
+<!-- ── HISTORIA ── -->
+<section id="historia" class="section">
+    <div class="section-inner">
+        <div class="fade-in">
+            <span class="section-label">Capítulo I</span>
+            <h2 class="section-title">La Caída de Hallownest</h2>
+            <div class="divider"></div>
+        </div>
+        <div class="historia-grid fade-in">
+            <div class="historia-text">
+                <p>Bajo el pequeño pueblo de <strong>Dirtmouth</strong>, en la cima del mundo, se extiende el antiguo reino de <strong>Hallownest</strong>. Un imperio de insectos que prosperó bajo la guía del <strong>Rey Pálido</strong>, una entidad de luz y poder que trajo alma, mente y lenguaje a las criaturas del reino.</p>
+                <p>Pero Hallownest fue consumido por <strong>La Infección</strong>: una plaga de esporas anaranjadas que corrompe la mente de todo ser vivo que toca. Para contenerla, el Rey Pálido creó al <strong>Hollow Knight</strong>, un ser sin mente ni voluntad, diseñado para sellar el dios de la infección —la <strong>Radiance</strong>— dentro de sí mismo.</p>
+                <p>El sacrificio falló. La infección se filtró. El reino quedó en ruinas, sus habitantes corrompidos o inmóviles. Tú, un diminuto caballero sin nombre, desciendes desde las afueras y comienzas a desentrañar la verdad de este mundo perdido.</p>
+            </div>
+            <div class="historia-aside">
+                <h3>Datos del Juego</h3>
+                <ul class="fact-list">
+                    <li><span>Desarrollador</span><strong>Team Cherry</strong></li>
+                    <li><span>Lanzamiento</span><strong>24 Feb. 2017</strong></li>
+                    <li><span>Plataformas</span><strong>PC, Switch, PS4, Xbox</strong></li>
+                    <li><span>Géneros</span><strong>Metroidvania, Acción</strong></li>
+                    <li><span>Zonas</span><strong>~20 áreas únicas</strong></li>
+                    <li><span>Jefes</span><strong>+45 enfrentamientos</strong></li>
+                    <li><span>DLCs gratuitos</span><strong>4 packs (Lifeblood, etc.)</strong></li>
+                    <li><span>Copias vendidas</span><strong>+5 millones</strong></li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</section>
+
+<div class="deco-divider"><span>❧</span></div>
+
+<!-- ── PERSONAJES ── -->
+<section id="personajes" class="section">
+    <div class="section-inner">
+        <div class="fade-in">
+            <span class="section-label">Los Habitantes</span>
+            <h2 class="section-title">Personajes Emblemáticos</h2>
+            <div class="divider"></div>
+        </div>
+        <div class="cards-grid">
+            <div class="char-card fade-in">
+                <div class="char-placeholder">🐛</div>
+                <div class="char-body">
+                    <p class="char-role">Protagonista</p>
+                    <h3 class="char-name">El Caballero</h3>
+                    <p class="char-desc">Un enigmático ser de la raza de los Vessels. Armado con su aguijón de sombra y capaz de canalizar el Alma, recorre los pasillos de Hallownest en silencio. Su naturaleza y su propósito son el misterio central del juego.</p>
+                    <span class="char-tag misterio">Vessel · Silencioso</span>
+                </div>
+            </div>
+            <div class="char-card fade-in">
+                <div class="char-placeholder">🕷️</div>
+                <div class="char-body">
+                    <p class="char-role">Guardiana / Rival</p>
+                    <h3 class="char-name">Hornet</h3>
+                    <p class="char-desc">Hija del Rey Pálido y de Herrah la Bestia. Protectora de Hallownest, te reta con su aguja y su grito "¡Shaw!". Es compleja, leal a su propio código y protagonizará <em>Hollow Knight: Silksong</em>.</p>
+                    <span class="char-tag rival">Araña · Guardiana</span>
+                </div>
+            </div>
+            <div class="char-card fade-in">
+                <div class="char-placeholder">⚫</div>
+                <div class="char-body">
+                    <p class="char-role">El Seleccionado</p>
+                    <h3 class="char-name">The Hollow Knight</h3>
+                    <p class="char-desc">El primogénito del Rey Pálido, elegido para sellar la Radiance. Puro, sin mente, sin voluntad... en teoría. Encerrado en el Templo del Huevo Negro, su sacrificio se está quebrando lentamente.</p>
+                    <span class="char-tag misterio">Vessel · Corrompido</span>
+                </div>
+            </div>
+            <div class="char-card fade-in">
+                <div class="char-placeholder">🔮</div>
+                <div class="char-body">
+                    <p class="char-role">Maestra / Espíritu</p>
+                    <h3 class="char-name">Monomon la Maestra</p>
+                    <p class="char-desc">Una de las tres Soñadoras que sellan la puerta del Templo del Huevo Negro. Maestra e investigadora, eligió convertirse en un sello para proteger el conocimiento de Hallownest.</p>
+                    <span class="char-tag aliado">Soñadora</span>
+                </div>
+            </div>
+            <div class="char-card fade-in">
+                <div class="char-placeholder">🧭</div>
+                <div class="char-body">
+                    <p class="char-role">Viajero</p>
+                    <h3 class="char-name">Quirrel</h3>
+                    <p class="char-desc">Un explorador afable que porta una máscara de Monomon. Te acompaña en momentos clave del viaje. Su arco narrativo, discreto y melancólico, es uno de los más queridos por la comunidad.</p>
+                    <span class="char-tag aliado">Aliado · Viajero</span>
+                </div>
+            </div>
+            <div class="char-card fade-in">
+                <div class="char-placeholder">👑</div>
+                <div class="char-body">
+                    <p class="char-role">El Dios Oculto</p>
+                    <h3 class="char-name">La Radiance</h3>
+                    <p class="char-desc">El antiguo dios de la mariposa, olvidado y reemplazado por el Rey Pálido. Su rencor se convirtió en la Infección. La jefa final del juego. Enfrenta al jugador en el reino de los sueños con su forma celestial.</p>
+                    <span class="char-tag rival">Dios · Antagonista</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<div class="deco-divider"><span>❧</span></div>
+
+<!-- ── ZONAS ── -->
+<section id="zonas" class="section">
+    <div class="section-inner">
+        <div class="fade-in">
+            <span class="section-label">El Mapa</span>
+            <h2 class="section-title">Las Zonas de Hallownest</h2>
+            <div class="divider"></div>
+        </div>
+        <div class="zonas-grid">
+            <div class="zona-card fade-in">
+                <span class="zona-icon">🌆</span>
+                <h3 class="zona-name">Ciudad de las Lágrimas</h3>
+                <p class="zona-desc">El corazón de Hallownest, una metrópolis barroca donde llueve sin cesar. Custodiada por el Caballero de la Guardia, alberga el Banco y el banco de sombras.</p>
+                <div class="zona-dificultad">
+                    <div class="dif-dot on"></div><div class="dif-dot on"></div><div class="dif-dot on"></div><div class="dif-dot"></div><div class="dif-dot"></div>
+                </div>
+            </div>
+            <div class="zona-card fade-in">
+                <span class="zona-icon">🍄</span>
+                <h3 class="zona-name">Páramo Fúngico</h3>
+                <p class="zona-desc">Un ecosistema de hongos bioluminiscentes habitado por la tribu Mantis. Hogar de Cornifer el cartógrafo y de uno de los enfrentamientos de jefe más memorables del juego.</p>
+                <div class="zona-dificultad">
+                    <div class="dif-dot on"></div><div class="dif-dot on"></div><div class="dif-dot"></div><div class="dif-dot"></div><div class="dif-dot"></div>
+                </div>
+            </div>
+            <div class="zona-card fade-in">
+                <span class="zona-icon">💎</span>
+                <h3 class="zona-name">Cumbre de Cristal</h3>
+                <p class="zona-desc">Mina de cristales cegadores en lo alto del reino. Los enemigos aquí se mueven en patrones erráticos y los láseres de cristal hacen de esta zona un desafío de precisión.</p>
+                <div class="zona-dificultad">
+                    <div class="dif-dot on"></div><div class="dif-dot on"></div><div class="dif-dot on"></div><div class="dif-dot on"></div><div class="dif-dot"></div>
+                </div>
+            </div>
+            <div class="zona-card fade-in">
+                <span class="zona-icon">🌊</span>
+                <h3 class="zona-name">Cuencas Antiguas</h3>
+                <p class="zona-desc">Profundidades donde la oscuridad es absoluta. Sin la linterna de Monoman, no verás nada. Aquí vive el Alma de Sombra, una de las criaturas más inquietantes de Hallownest.</p>
+                <div class="zona-dificultad">
+                    <div class="dif-dot on"></div><div class="dif-dot on"></div><div class="dif-dot on"></div><div class="dif-dot on"></div><div class="dif-dot"></div>
+                </div>
+            </div>
+            <div class="zona-card fade-in">
+                <span class="zona-icon">🌺</span>
+                <h3 class="zona-name">Jardines de la Reina</h3>
+                <p class="zona-desc">Un laberinto de vegetación blanca que oculta un dolor inmenso. Ligados a la historia de la Reina Blanca, son quizás el área más difícil del juego base para muchos jugadores.</p>
+                <div class="zona-dificultad">
+                    <div class="dif-dot on"></div><div class="dif-dot on"></div><div class="dif-dot on"></div><div class="dif-dot on"></div><div class="dif-dot on"></div>
+                </div>
+            </div>
+            <div class="zona-card fade-in">
+                <span class="zona-icon">⚪</span>
+                <h3 class="zona-name">Palacio Blanco</h3>
+                <p class="zona-desc">El hogar original del Rey Pálido. Solo accesible en el mundo de los sueños, es una prueba de plataformas demoníaca que pone a prueba los reflejos del jugador al límite. Legendariamente difícil.</p>
+                <div class="zona-dificultad">
+                    <div class="dif-dot on"></div><div class="dif-dot on"></div><div class="dif-dot on"></div><div class="dif-dot on"></div><div class="dif-dot on"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<div class="deco-divider"><span>❧</span></div>
+
+<!-- ── SILKSONG ── -->
+<section id="silksong" class="section">
+    <div class="silksong-aura"></div>
+    <div class="section-inner">
+        <div class="silksong-header fade-in">
+            <div class="hornet-badge">▸ Próximamente</div>
+            <span class="section-label">Hollow Knight: Silksong</span>
+            <h2 class="section-title">El Reino de Pharloom<br>te espera, Hornet</h2>
+            <div class="divider"></div>
+        </div>
+        <div class="silksong-grid">
+            <div class="silksong-text fade-in">
+                <p>Anunciado en febrero de 2019, <strong>Hollow Knight: Silksong</strong> nació originalmente como DLC de Hornet para Hollow Knight, pero el concepto creció tanto que Team Cherry decidió convertirlo en un juego completo e independiente.</p>
+                <p>Ahora juegas como <strong>Hornet</strong>, protagonista por primera vez. Después de ser capturada por fuerzas misteriosas, despierta en <strong>Pharloom</strong>: un reino extraño y vertiginoso, repleto de criaturas que tejen su mundo con seda y que practican rituales enigmáticos en torno a una figura conocida como el <strong>Rey de la Seda</strong>.</p>
+                <p>Hornet sube escalando, lanzando su aguja, tejiendo trampas de seda y ejecutando movimientos aéreos mucho más ágiles que el Caballero. El juego promete <strong>más de 150 enemigos nuevos</strong>, docenas de jefes, nuevas habilidades y un sistema de cazarrecompensas en el que personajes del reino te ofrecerán desafíos de combate.</p>
+                <p>La espera ha sido larga para la comunidad, pero cada detalle filtrado apunta a un juego que superará en ambición a su predecesor. <strong>Pharloom es más vertical, más vivo y más extraño que Hallownest.</strong></p>
+            </div>
+            <div class="silksong-aside fade-in">
+                <div class="ss-feature">
+                    <h4>🕷️ Jugando como Hornet</h4>
+                    <p>Agilidad extrema, aguja que se puede lanzar y recuperar, movimientos de seda para rebotar y atrapar enemigos. Un estilo completamente diferente al del Caballero.</p>
+                </div>
+                <div class="ss-feature">
+                    <h4>🌆 El reino de Pharloom</h4>
+                    <p>Un mundo vertical y envolvente. Ciudades colgantes, ruinas enredadas en hilo, ecosistemas de seda. Radicalmente diferente a Hallownest en estética y estructura.</p>
+                </div>
+                <div class="ss-feature">
+                    <h4>⚔️ +150 enemigos nuevos</h4>
+                    <p>Bestiario completamente original. Criaturas que tejen, cazan y atacan con seda. Jefes con nombres y lore propios descubiertos en el sistema de cazarrecompensas.</p>
+                </div>
+                <div class="ss-feature">
+                    <h4>🎵 Música de Christopher Larkin</h4>
+                    <p>El compositor de Hollow Knight regresa. Su BSO fue aclamada en todo el mundo y la de Silksong promete una nueva identidad sonora: más intensa, más extraña.</p>
+                </div>
+                <div class="ss-feature">
+                    <h4>💰 Gratis para backers</h4>
+                    <p>Todos los que apoyaron Hollow Knight en su campaña de Kickstarter (2014-2015) recibirán Silksong gratuitamente como parte de su recompensa original.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<div class="deco-divider"><span>❧</span></div>
+
+<!-- ── GALERÍA ── -->
+<section id="galeria" class="section">
+    <div class="section-inner">
+        <div class="fade-in">
+            <span class="section-label">Visual</span>
+            <h2 class="section-title">Galería del Reino</h2>
+            <div class="divider"></div>
+            <p style="color: var(--text-muted); font-size: 0.88rem; margin-bottom: 2rem;">Reemplaza estos elementos con tus capturas favoritas del juego.</p>
+        </div>
+        <div class="galeria-masonry fade-in">
+            <div class="galeria-item">
+                <div class="galeria-placeholder" style="height: 220px;">
+                    <span class="zona-icon">🌆</span>
+                    <span>Ciudad de las Lágrimas</span>
+                </div>
+            </div>
+            <div class="galeria-item">
+                <div class="galeria-placeholder" style="height: 160px;">
+                    <span class="zona-icon">🐛</span>
+                    <span>El Caballero</span>
+                </div>
+            </div>
+            <div class="galeria-item">
+                <div class="galeria-placeholder" style="height: 200px;">
+                    <span class="zona-icon">🍄</span>
+                    <span>Páramo Fúngico</span>
+                </div>
+            </div>
+            <div class="galeria-item">
+                <div class="galeria-placeholder" style="height: 180px;">
+                    <span class="zona-icon">💎</span>
+                    <span>Cumbre de Cristal</span>
+                </div>
+            </div>
+            <div class="galeria-item">
+                <div class="galeria-placeholder" style="height: 240px;">
+                    <span class="zona-icon">⚫</span>
+                    <span>Hollow Knight</span>
+                </div>
+            </div>
+            <div class="galeria-item">
+                <div class="galeria-placeholder" style="height: 175px;">
+                    <span class="zona-icon">🕷️</span>
+                    <span>Hornet</span>
+                </div>
+            </div>
+            <div class="galeria-item">
+                <div class="galeria-placeholder" style="height: 190px;">
+                    <span class="zona-icon">🌺</span>
+                    <span>Jardines de la Reina</span>
+                </div>
+            </div>
+            <div class="galeria-item">
+                <div class="galeria-placeholder" style="height: 150px;">
+                    <span class="zona-icon">⚪</span>
+                    <span>Palacio Blanco</span>
+                </div>
+            </div>
+            <div class="galeria-item">
+                <div class="galeria-placeholder" style="height: 210px;">
+                    <span class="zona-icon">👑</span>
+                    <span>La Radiance</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<div class="deco-divider"><span>❧</span></div>
+
+<!-- ── CONTACTO ── -->
+<section id="contacto" class="section">
+    <div class="section-inner">
+        <div class="contacto-wrap">
+            <div class="contacto-info fade-in">
+                <span class="section-label">Comunidad</span>
+                <h2 class="section-title">¿Eres fan de Hallownest?</h2>
+                <div class="divider"></div>
+                <p>¿Tienes fanart, teorías de lore, o simplemente quieres hablar sobre la espera de Silksong? Este espacio es para la comunidad. Deja tu mensaje y comparte tu amor por Hallownest.</p>
+                <div class="social-links">
+                    <a href="https://www.reddit.com/r/HollowKnight/" target="_blank" class="social-link">
+                        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0zm5.01 4.744c.688 0 1.25.561 1.25 1.249a1.25 1.25 0 0 1-2.498.056l-2.597-.547-.8 3.747c1.824.07 3.48.632 4.674 1.488.308-.309.73-.491 1.207-.491.968 0 1.754.786 1.754 1.754 0 .716-.435 1.333-1.01 1.614a3.111 3.111 0 0 1 .042.52c0 2.694-3.13 4.87-7.004 4.87-3.874 0-7.004-2.176-7.004-4.87 0-.183.015-.366.043-.534A1.748 1.748 0 0 1 4.028 12c0-.968.786-1.754 1.754-1.754.463 0 .898.196 1.207.49 1.207-.883 2.878-1.43 4.744-1.487l.885-4.182a.342.342 0 0 1 .14-.197.35.35 0 0 1 .238-.042l2.906.617a1.214 1.214 0 0 1 1.108-.701zM9.25 12C8.561 12 8 12.562 8 13.25c0 .687.561 1.248 1.25 1.248.687 0 1.248-.561 1.248-1.249 0-.688-.561-1.249-1.249-1.249zm5.5 0c-.687 0-1.248.561-1.248 1.25 0 .687.561 1.248 1.249 1.248.688 0 1.249-.561 1.249-1.249 0-.687-.562-1.249-1.25-1.249zm-5.466 3.99a.327.327 0 0 0-.231.094.33.33 0 0 0 0 .463c.842.842 2.484.913 2.961.913.477 0 2.105-.056 2.961-.913a.361.361 0 0 0 .029-.463.33.33 0 0 0-.464 0c-.547.533-1.684.73-2.512.73-.828 0-1.979-.196-2.512-.73a.326.326 0 0 0-.232-.095z"/></svg>
+                        r/HollowKnight – Reddit
+                    </a>
+                    <a href="https://store.steampowered.com/app/367520/Hollow_Knight/" target="_blank" class="social-link">
+                        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M11.979 0C5.678 0 .511 4.86.022 11.037l6.432 2.658c.545-.371 1.203-.59 1.912-.59.063 0 .125.004.188.006l2.861-4.142V8.91c0-2.495 2.028-4.524 4.524-4.524 2.494 0 4.524 2.031 4.524 4.527s-2.03 4.525-4.524 4.525h-.105l-4.076 2.911c0 .052.004.105.004.159 0 1.875-1.515 3.396-3.39 3.396-1.635 0-3.016-1.173-3.331-2.727L.436 15.27C1.862 20.307 6.486 24 11.979 24c6.627 0 11.999-5.373 11.999-12S18.605 0 11.979 0zM7.54 18.21l-1.473-.61c.262.543.714.999 1.314 1.25 1.297.539 2.793-.076 3.332-1.375.263-.63.264-1.319.005-1.949s-.75-1.121-1.377-1.383c-.624-.26-1.29-.249-1.878-.03l1.523.63c.956.4 1.409 1.5 1.009 2.455-.397.957-1.497 1.41-2.454 1.012H7.54zm11.415-9.303c0-1.662-1.353-3.015-3.015-3.015-1.665 0-3.015 1.353-3.015 3.015 0 1.665 1.35 3.015 3.015 3.015 1.663 0 3.015-1.35 3.015-3.015zm-5.273-.005c0-1.252 1.013-2.266 2.265-2.266 1.249 0 2.266 1.014 2.266 2.266 0 1.251-1.017 2.265-2.266 2.265-1.252 0-2.265-1.014-2.265-2.265z"/></svg>
+                        Hollow Knight en Steam
+                    </a>
+                    <a href="https://www.teamcherry.com.au/" target="_blank" class="social-link">
+                        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.477 2 2 6.477 2 12s4.477 10 10 10 10-4.477 10-10S17.523 2 12 2zm-1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z"/></svg>
+                        Team Cherry (web oficial)
+                    </a>
+                </div>
+            </div>
+            <div class="fade-in">
+                <form action="#" method="post">
+                    <div class="form-group">
+                        <label for="nombre">Nombre</label>
+                        <input type="text" id="nombre" name="nombre" placeholder="Tu nombre de cazador..." required>
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Email</label>
+                        <input type="email" id="email" name="email" placeholder="tu@correo.com" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="asunto">Asunto</label>
+                        <input type="text" id="asunto" name="asunto" placeholder="Fanart, lore, teorías...">
+                    </div>
+                    <div class="form-group">
+                        <label for="mensaje">Mensaje</label>
+                        <textarea id="mensaje" name="mensaje" rows="5" placeholder="Escribe aquí..."></textarea>
+                    </div>
+                    <button type="submit">Enviar mensaje</button>
+                </form>
+                <p style="margin-top: 1rem; font-size: 0.75rem; color: var(--text-muted);">(Demo — no almacena datos reales)</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ── FOOTER ── -->
+<footer>
+    <p class="footer-logo">HK</p>
+    <p class="footer-text">
+        Página de fans creada por <a href="#">[Tu Nombre]</a> · Práctica de GitHub Pages<br>
+        Hollow Knight y Hollow Knight: Silksong son propiedad de <a href="https://www.teamcherry.com.au/">Team Cherry</a> · Sin afiliación oficial
+    </p>
+</footer>
+
+<script>
+    /* ── CURSOR ── */
+    const cur = document.getElementById('cursor');
+    document.addEventListener('mousemove', e => {
+        cur.style.left = e.clientX + 'px';
+        cur.style.top  = e.clientY + 'px';
+    });
+    document.querySelectorAll('a, button, .char-card, .zona-card, .ss-feature').forEach(el => {
+        el.addEventListener('mouseenter', () => cur.classList.add('big'));
+        el.addEventListener('mouseleave', () => cur.classList.remove('big'));
+    });
+
+    /* ── PARTÍCULAS ── */
+    const canvas = document.getElementById('particles-bg');
+    const ctx    = canvas.getContext('2d');
+    let W, H, particles = [];
+
+    function resize() {
+        W = canvas.width  = window.innerWidth;
+        H = canvas.height = window.innerHeight;
+    }
+    resize();
+    window.addEventListener('resize', resize);
+
+    function Particle() {
+        this.x = Math.random() * W;
+        this.y = Math.random() * H;
+        this.r = Math.random() * 1.2 + 0.3;
+        this.vx = (Math.random() - 0.5) * 0.15;
+        this.vy = (Math.random() - 0.5) * 0.15 - 0.05;
+        this.alpha = Math.random() * 0.5 + 0.1;
+        this.color = Math.random() > 0.7 ? '#c9a96e' : '#6b5ea8';
+    }
+    Particle.prototype.update = function () {
+        this.x += this.vx; this.y += this.vy;
+        if (this.y < -5) { this.y = H + 5; this.x = Math.random() * W; }
+        if (this.x < -5 || this.x > W + 5) this.x = Math.random() * W;
+    };
+
+    for (let i = 0; i < 80; i++) particles.push(new Particle());
+
+    function animate() {
+        ctx.clearRect(0, 0, W, H);
+        particles.forEach(p => {
+            p.update();
+            ctx.beginPath();
+            ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+            ctx.fillStyle = p.color;
+            ctx.globalAlpha = p.alpha;
+            ctx.fill();
+        });
+        ctx.globalAlpha = 1;
+        requestAnimationFrame(animate);
+    }
+    animate();
+
+    /* ── SCROLL FADE IN ── */
+    const fades = document.querySelectorAll('.fade-in');
+    const observer = new IntersectionObserver(entries => {
+        entries.forEach((e, i) => {
+            if (e.isIntersecting) {
+                setTimeout(() => e.target.classList.add('visible'), i * 80);
+                observer.unobserve(e.target);
+            }
+        });
+    }, { threshold: 0.1 });
+    fades.forEach(el => observer.observe(el));
+
+    /* ── NAV ACTIVO ── */
+    const sections  = document.querySelectorAll('section[id]');
+    const navLinks  = document.querySelectorAll('nav a');
+    window.addEventListener('scroll', () => {
+        let current = '';
+        sections.forEach(s => {
+            if (window.scrollY >= s.offsetTop - 120) current = s.getAttribute('id');
+        });
+        navLinks.forEach(a => {
+            a.classList.toggle('activo', a.getAttribute('href') === '#' + current);
+        });
+    });
+</script>
+</body>
+</html>
